@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fly Kuakata — Beach Bike Rental, Sunrise & Sunset Tours, Drone Video | Patuakhali, Bangladesh</title>
+  <meta name="description" content="Fly Kuakata: Explore Kuakata Sea Beach, Patuakhali, Bangladesh with coastal bike rentals, sunrise & sunset tours, 4K drone videos, and expert local guides." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Beach Info Ribbon -->
+  <div class="top-ribbon">
+    <div class="container ribbon-inner">
+      <div class="ribbon-left">
+        <span class="ribbon-pin" aria-hidden="true">📍</span>
+        <span data-i18n="topLocation">Kuakata Sea Beach, Patuakhali, Bangladesh</span>
+        <span class="ribbon-dot">•</span>
+        <span data-i18n="topTagline">Land of Sunrise & Sunset over the Bay of Bengal</span>
+      </div>
+      <div class="ribbon-right">
+        <span id="authStatusRibbon" class="auth-status-pill" data-i18n="guestNotice">Preview Mode — Login to unlock full details</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <a href="#home" class="brand" data-nav="home" aria-label="Fly Kuakata Home">
+        <div class="brand-logo" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="sunGrad" x1="8" y1="6" x2="32" y2="28" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FBBF24"/>
+                <stop offset="1" stop-color="#FF6B4A"/>
+              </linearGradient>
+              <linearGradient id="waveGrad" x1="4" y1="24" x2="36" y2="36" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#14B8A6"/>
+                <stop offset="1" stop-color="#053344"/>
+              </linearGradient>
+            </defs>
+            <circle cx="20" cy="17" r="10" fill="url(#sunGrad)"/>
+            <path d="M5 24C10 20 15 27 20 23C25 19 30 26 35 22V32C35 34.2 33.2 36 31 36H9C6.8 36 5 34.2 5 32V24Z" fill="url(#waveGrad)"/>
+            <path d="M12 14L20 10L28 14L20 17L12 14Z" fill="#FFFBF4" fill-opacity="0.9"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">Fly Kuakata</span>
+          <span class="brand-sub" data-i18n="brandSub">Patuakhali • Bangladesh</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" id="mainNav" aria-label="Primary Navigation">
+        <button class="nav-link active" data-nav="home" data-i18n="navHome">Home</button>
+        <button class="nav-link" data-nav="bikes" data-i18n="navBikes">Bike Rental</button>
+        <button class="nav-link" data-nav="drone" data-i18n="navDrone">Drone Video</button>
+        <button class="nav-link" data-nav="sunrise" data-i18n="navSunrise">Sunrise Tour</button>
+        <button class="nav-link" data-nav="guide" data-i18n="navGuide">Guide Only</button>
+        <button class="nav-link" data-nav="hotels" data-i18n="navHotels">Hotel Booking</button>
+        <button class="nav-link" data-nav="booking" data-i18n="navBooking">Booking</button>
+        <button class="nav-link" data-nav="faqs" data-i18n="navFaqs">FAQs</button>
+        <button class="nav-link" data-nav="policy" data-i18n="navPolicy">Policy</button>
+        <button class="nav-link" data-nav="contact" data-i18n="navContact">About / Contact</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="lang-switcher" role="group" aria-label="Language Switcher">
+          <button class="lang-btn active" data-lang="en">EN</button>
+          <button class="lang-btn" data-lang="bn">বাংলা</button>
+        </div>
+        <button class="btn btn-ocean btn-sm" id="headerAuthBtn" data-i18n="btnLogin">Login</button>
+        <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Menu" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer" aria-hidden="true">
+    <div class="mobile-drawer-inner">
+      <button class="nav-link" data-nav="home" data-i18n="navHome">Home</button>
+      <button class="nav-link" data-nav="bikes" data-i18n="navBikes">Bike Rental</button>
+      <button class="nav-link" data-nav="drone" data-i18n="navDrone">Drone Video</button>
+      <button class="nav-link" data-nav="sunrise" data-i18n="navSunrise">Sunrise Tour</button>
+      <button class="nav-link" data-nav="guide" data-i18n="navGuide">Guide Only</button>
+      <button class="nav-link" data-nav="hotels" data-i18n="navHotels">Hotel Booking</button>
+      <button class="nav-link" data-nav="booking" data-i18n="navBooking">Booking</button>
+      <button class="nav-link" data-nav="faqs" data-i18n="navFaqs">FAQs</button>
+      <button class="nav-link" data-nav="policy" data-i18n="navPolicy">Policy</button>
+      <button class="nav-link" data-nav="contact" data-i18n="navContact">About / Contact</button>
+      <div class="mobile-drawer-footer">
+        <button class="btn btn-coral btn-full" id="mobileAuthBtn" data-i18n="btnLogin">Login</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Content Mount -->
+  <main id="appMain"></main>
+
+  <!-- Coastal Footer -->
+  <footer class="site-footer">
+    <div class="footer-wave" aria-hidden="true">
+      <svg viewBox="0 0 1440 90" preserveAspectRatio="none">
+        <path d="M0,32 C240,88 480,0 720,44 C960,88 1200,12 1440,52 L1440,90 L0,90 Z" fill="#053344"/>
+      </svg>
+    </div>
+    <div class="footer-body">
+      <div class="container footer-grid">
+        <div class="footer-brand-col">
+          <div class="footer-logo-row">
+            <span class="footer-brand-title">Fly Kuakata</span>
+            <span class="badge-sand">Kuakata • Patuakhali</span>
+          </div>
+          <p class="footer-desc" data-i18n="footerDesc">
+            Your coastal companion at Sagar Kannya — experience sunrise & sunset bike rides, 4K drone films, and curated local guides in Kuakata, Patuakhali, Bangladesh.
+          </p>
+          <div class="footer-coords">
+            <span>🌊 21.8217° N, 90.1214° E</span>
+            <span>•</span>
+            <span data-i18n="footerIntl">Local & International Travelers Welcome</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footerExplore">Explore</h4>
+          <ul class="footer-links">
+            <li><a href="#home" data-nav="home" data-i18n="navHome">Home</a></li>
+            <li><a href="#bikes" data-nav="bikes" data-i18n="navBikes">Bike Rental</a></li>
+            <li><a href="#drone" data-nav="drone" data-i18n="navDrone">Drone Video</a></li>
+            <li><a href="#sunrise" data-nav="sunrise" data-i18n="navSunrise">Sunrise Tour</a></li>
+            <li><a href="#guide" data-nav="guide" data-i18n="navGuide">Guide Only</a></li>
+            <li><a href="#hotels" data-nav="hotels" data-i18n="navHotels">Hotel Booking</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footerSupport">Support & Info</h4>
+          <ul class="footer-links">
+            <li><a href="#booking" data-nav="booking" data-i18n="navBooking">Booking</a></li>
+            <li><a href="#faqs" data-nav="faqs" data-i18n="navFaqs">FAQs</a></li>
+            <li><a href="#policy" data-nav="policy" data-i18n="navPolicy">Policy</a></li>
+            <li><a href="#contact" data-nav="contact" data-i18n="navContact">About / Contact</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-heading" data-i18n="footerVisit">Visit Basecamp</h4>
+          <p class="footer-contact-item">📍 <span data-i18n="contactAddress">Zero Point Marine Drive, Kuakata-8650, Kalapara, Patuakhali, Bangladesh</span></p>
+          <p class="footer-contact-item">📞 +880 1700-000000 (WhatsApp)</p>
+          <p class="footer-contact-item">✉️ hello@flykuakata.com</p>
+          <p class="footer-contact-item">🕒 <span data-i18n="contactHours">Daily: 4:30 AM – 9:30 PM BST</span></p>
+        </div>
+      </div>
+
+      <div class="container footer-bottom">
+        <p>© <span id="yearSpan">2026</span> Fly Kuakata — Kuakata, Patuakhali, Bangladesh. <span data-i18n="footerRights">All rights reserved.</span></p>
+        <div class="footer-lang-note">
+          <button class="footer-lang-toggle" id="footerLangBtn">EN / বাংলা</button>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Login / Sign Up Gate Modal -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-card auth-modal-card">
+      <button class="modal-close" id="closeAuthModal" aria-label="Close">✕</button>
+      <div class="auth-modal-banner">
+        <span class="auth-sun-badge">🌅 Fly Kuakata Access</span>
+        <h2 id="authModalTitle" data-i18n="authTitle">Login to Unlock Full Details</h2>
+        <p data-i18n="authSubtitle">Browse previews freely on Home. Sign in to view exact rates, bike specs, drone routes, full tour itineraries, and instant booking.</p>
+      </div>
+
+      <div class="auth-tabs">
+        <button class="auth-tab active" data-auth-tab="login" data-i18n="tabLogin">Sign In</button>
+        <button class="auth-tab" data-auth-tab="signup" data-i18n="tabSignup">Create Account</button>
+      </div>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginIdentity" data-i18n="labelEmailOrPhone">Email or Phone Number</label>
+          <input type="text" id="loginIdentity" required placeholder="traveler@example.com / +88017..." />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword" data-i18n="labelPassword">Password</label>
+          <input type="password" id="loginPassword" required placeholder="••••••••" />
+        </div>
+        <button type="submit" class="btn btn-coral btn-full" data-i18n="btnSignInNow">Sign In & Unlock Details</button>
+      </form>
+
+      <form id="signupForm" class="auth-form hidden">
+        <div class="form-group">
+          <label for="signupName" data-i18n="labelFullName">Full Name</label>
+          <input type="text" id="signupName" required placeholder="e.g. Arif Rahman / Sarah Miller" />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="signupEmail" data-i18n="labelEmail">Email</label>
+            <input type="email" id="signupEmail" required placeholder="you@example.com" />
+          </div>
+          <div class="form-group">
+            <label for="signupCountry" data-i18n="labelCountry">Country</label>
+            <input type="text" id="signupCountry" required placeholder="Bangladesh / International" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupPassword" data-i18n="labelPassword">Password</label>
+          <input type="password" id="signupPassword" required placeholder="Min 6 characters" minlength="4" />
+        </div>
+        <button type="submit" class="btn btn-coral btn-full" data-i18n="btnCreateAccount">Create Account & Unlock</button>
+      </form>
+
+      <div class="auth-divider"><span data-i18n="orText">OR</span></div>
+
+      <button type="button" class="btn btn-teal-outline btn-full" id="demoLoginBtn">
+        ⚡ <span data-i18n="btnDemoLogin">Instant 1-Click Demo Traveler Login</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Package / Item Detail Modal (Unlocked after Login) -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-card detail-modal-card">
+      <button class="modal-close" id="closeDetailModal" aria-label="Close">✕</button>
+      <div id="detailModalContent"></div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="translations.js"></script>
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
