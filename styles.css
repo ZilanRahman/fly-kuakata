@@ -470,7 +470,7 @@ main {
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 72px 0 88px;
+  padding: 72px 24px 88px 56px;
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
   gap: 36px;
@@ -1406,6 +1406,9 @@ textarea:focus {
 }
 
 @media (max-width: 860px) {
+  .hero-content {
+    padding: 52px 20px 68px 28px;
+  }
   .hero-content,
   .horizon-band,
   .booking-grid,
