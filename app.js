@@ -349,11 +349,11 @@
         <div class="container">
           <div class="horizon-band">
             <div>
-              <span class="section-badge" style="background:rgba(255,255,255,0.16);color:#fde68a;border-color:rgba(253,230,138,0.4);">
+              <span class="section-badge">
                 ${t('horizonBadge')}
               </span>
-              <h2 class="section-title" style="color:#fffbf4;margin-top:8px;">${t('horizonTitle')}</h2>
-              <p style="color:#d6ecec;margin-top:10px;">${t('horizonDesc')}</p>
+              <h2 class="section-title" style="margin-top:8px;">${t('horizonTitle')}</h2>
+              <p class="horizon-desc" style="margin-top:10px;">${t('horizonDesc')}</p>
               <div class="horizon-pills">${horizonPills}</div>
               <button class="btn btn-coral" data-nav="sunrise">${t('navSunrise')} →</button>
             </div>
