@@ -1,6 +1,6 @@
 (() => {
   const STATE = {
-    lang: localStorage.getItem('flyKuakataLang') || 'en',
+    lang: localStorage.getItem('flyKuakataLangV2') || 'bn',
     user: JSON.parse(localStorage.getItem('flyKuakataUser') || 'null'),
     route: 'home',
     pendingAction: null
@@ -50,6 +50,10 @@
 
   function applyStaticTranslations() {
     document.documentElement.lang = STATE.lang;
+    document.title =
+      STATE.lang === 'bn'
+        ? 'ফ্লাই কুয়াকাটা (Fly Kuakata) — বিচ বাইক, সূর্যোদয় ও সূর্যাস্ত ট্যুর, ড্রোন ও হোটেল বুকিং'
+        : 'Fly Kuakata — Beach Bike Rental, Sunrise & Sunset Tours, Drone Video | Patuakhali, Bangladesh';
     document.querySelectorAll('[data-i18n]').forEach((el) => {
       const key = el.getAttribute('data-i18n');
       el.textContent = t(key);
@@ -79,7 +83,7 @@
 
   function setLanguage(lang) {
     STATE.lang = lang === 'bn' ? 'bn' : 'en';
-    localStorage.setItem('flyKuakataLang', STATE.lang);
+    localStorage.setItem('flyKuakataLangV2', STATE.lang);
     applyStaticTranslations();
     renderCurrentRoute();
   }
@@ -385,6 +389,7 @@
 
   function renderBookingPage(preselectId = null) {
     const isUnlocked = Boolean(STATE.user);
+    const isBn = STATE.lang === 'bn';
     const defaultDate = new Date(Date.now() + 86400000).toISOString().split('T')[0];
 
     return `
@@ -403,15 +408,15 @@
               <div class="form-group">
                 <label for="bkService">${t('labelService')}</label>
                 <select id="bkService">
-                  <option value="1500" data-id="tour-sunrise" ${preselectId === 'hl-sunrise' || preselectId === 'tour-sunrise' ? 'selected' : ''}>🌅 Gangamati Sunrise & Red Crab Tour — ৳1,500 ($13)</option>
-                  <option value="1400" data-id="tour-sunset" ${preselectId === 'hl-sunset' || preselectId === 'tour-sunset' ? 'selected' : ''}>🌇 Lebur Char Sunset Ride — ৳1,400 ($12)</option>
-                  <option value="2800" data-id="tour-combo" ${preselectId === 'tour-combo' ? 'selected' : ''}>✨ Sunrise + Sunset + Fatrar Char Combo — ৳2,800 ($24)</option>
-                  <option value="1600" data-id="bike-gixxer" ${preselectId === 'hl-bike' || preselectId === 'bike-gixxer' ? 'selected' : ''}>🏍️ Full-Day Coastal Bike Rental — ৳1,600 ($14)</option>
-                  <option value="1800" data-id="drone-reel" ${preselectId === 'hl-drone' || preselectId === 'drone-reel' ? 'selected' : ''}>🚁 4K Drone Video Session — ৳1,800 ($15)</option>
-                  <option value="900" data-id="guide-half" ${preselectId === 'hl-guide' || preselectId === 'guide-half' ? 'selected' : ''}>🧭 Bilingual Local Guide Only — ৳900 ($8)</option>
-                  <option value="3200" data-id="hotel-seaview" ${preselectId === 'hotel-seaview' ? 'selected' : ''}>🏨 Sagar Kannya Sea-View Resort (1 Night) — ৳3,200 ($27)</option>
-                  <option value="2800" data-id="hotel-eco" ${preselectId === 'hl-hotel' || preselectId === 'hotel-eco' ? 'selected' : ''}>🏡 Gangamati Bamboo Eco Cottage (1 Night) — ৳2,800 ($24)</option>
-                  <option value="4800" data-id="hotel-family" ${preselectId === 'hotel-family' ? 'selected' : ''}>🏨 Kuakata Marina Family Suite (1 Night) — ৳4,800 ($41)</option>
+                  <option value="1500" data-id="tour-sunrise" ${preselectId === 'hl-sunrise' || preselectId === 'tour-sunrise' ? 'selected' : ''}>${isBn ? '🌅 গঙ্গামতি সূর্যোদয় ও লাল কাঁকড়া ট্যুর — ৳১,৫০০ ($১৩)' : '🌅 Gangamati Sunrise & Red Crab Tour — ৳1,500 ($13)'}</option>
+                  <option value="1400" data-id="tour-sunset" ${preselectId === 'hl-sunset' || preselectId === 'tour-sunset' ? 'selected' : ''}>${isBn ? '🌇 লেবুর চর সূর্যাস্ত রাইড — ৳১,৪০০ ($১২)' : '🌇 Lebur Char Sunset Ride — ৳1,400 ($12)'}</option>
+                  <option value="2800" data-id="tour-combo" ${preselectId === 'tour-combo' ? 'selected' : ''}>${isBn ? '✨ সূর্যোদয় + সূর্যাস্ত + ফাতরার চর কম্বো — ৳২,৮০০ ($২৪)' : '✨ Sunrise + Sunset + Fatrar Char Combo — ৳2,800 ($24)'}</option>
+                  <option value="1600" data-id="bike-gixxer" ${preselectId === 'hl-bike' || preselectId === 'bike-gixxer' ? 'selected' : ''}>${isBn ? '🏍️ সারাদিনের কোস্টাল বাইক রেন্টাল — ৳১,৬০০ ($১৪)' : '🏍️ Full-Day Coastal Bike Rental — ৳1,600 ($14)'}</option>
+                  <option value="1800" data-id="drone-reel" ${preselectId === 'hl-drone' || preselectId === 'drone-reel' ? 'selected' : ''}>${isBn ? '🚁 ৪কে ড্রোন ভিডিও সেশন — ৳১,৮০০ ($১৫)' : '🚁 4K Drone Video Session — ৳1,800 ($15)'}</option>
+                  <option value="900" data-id="guide-half" ${preselectId === 'hl-guide' || preselectId === 'guide-half' ? 'selected' : ''}>${isBn ? '🧭 দ্বিভাষিক লোকাল গাইড (অর্ধদিবস) — ৳৯০০ ($৮)' : '🧭 Bilingual Local Guide Only — ৳900 ($8)'}</option>
+                  <option value="3200" data-id="hotel-seaview" ${preselectId === 'hotel-seaview' ? 'selected' : ''}>${isBn ? '🏨 সাগরকন্যা সি-ভিউ রিসোর্ট (১ রাত) — ৳৩,২০০ ($২৭)' : '🏨 Sagar Kannya Sea-View Resort (1 Night) — ৳3,200 ($27)'}</option>
+                  <option value="2800" data-id="hotel-eco" ${preselectId === 'hl-hotel' || preselectId === 'hotel-eco' ? 'selected' : ''}>${isBn ? '🏡 গঙ্গামতি ব্যাম্বু ইকো কটেজ (১ রাত) — ৳২,৮০০ ($২৪)' : '🏡 Gangamati Bamboo Eco Cottage (1 Night) — ৳2,800 ($24)'}</option>
+                  <option value="4800" data-id="hotel-family" ${preselectId === 'hotel-family' ? 'selected' : ''}>${isBn ? '🏨 কুয়াকাটা মেরিনা ফ্যামিলি স্যুট (১ রাত) — ৳৪,৮০০ ($৪১)' : '🏨 Kuakata Marina Family Suite (1 Night) — ৳4,800 ($41)'}</option>
                 </select>
               </div>
 
@@ -423,10 +428,10 @@
                 <div class="form-group">
                   <label for="bkSlot">${t('labelTimeSlot')}</label>
                   <select id="bkSlot">
-                    <option value="Sunrise (4:45 AM)">🌅 Sunrise (4:45 AM BST)</option>
-                    <option value="Morning (9:00 AM)">☀️ Morning (9:00 AM BST)</option>
-                    <option value="Sunset (3:30 PM)">🌇 Sunset (3:30 PM BST)</option>
-                    <option value="Full Day (5 AM - 6:30 PM)">🌊 Full Day (5:00 AM – 6:30 PM)</option>
+                    <option value="${isBn ? 'সূর্যোদয় (ভোর ৪:৪৫)' : 'Sunrise (4:45 AM)'}">${isBn ? '🌅 সূর্যোদয় (ভোর ৪:৪৫)' : '🌅 Sunrise (4:45 AM BST)'}</option>
+                    <option value="${isBn ? 'সকাল (৯:০০)' : 'Morning (9:00 AM)'}">${isBn ? '☀️ সকাল (৯:০০)' : '☀️ Morning (9:00 AM BST)'}</option>
+                    <option value="${isBn ? 'সূর্যাস্ত (বিকেল ৩:৩০)' : 'Sunset (3:30 PM)'}">${isBn ? '🌇 সূর্যাস্ত (বিকেল ৩:৩০)' : '🌇 Sunset (3:30 PM BST)'}</option>
+                    <option value="${isBn ? 'সারাদিন (ভোর ৫:০০ – সন্ধ্যা ৬:৩০)' : 'Full Day (5 AM - 6:30 PM)'}">${isBn ? '🌊 সারাদিন (ভোর ৫:০০ – সন্ধ্যা ৬:৩০)' : '🌊 Full Day (5:00 AM – 6:30 PM)'}</option>
                   </select>
                 </div>
               </div>
@@ -438,7 +443,7 @@
                 </div>
                 <div class="form-group">
                   <label for="bkId">${t('labelIdType')}</label>
-                  <input type="text" id="bkId" placeholder="NID / Passport Number" required />
+                  <input type="text" id="bkId" placeholder="${isBn ? 'জাতীয় পরিচয়পত্র / পাসপোর্ট নম্বর' : 'NID / Passport Number'}" required />
                 </div>
               </div>
 

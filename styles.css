@@ -32,7 +32,7 @@
 
   --font-en-display: 'Poppins', 'Inter', sans-serif;
   --font-en-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-bn: 'Noto Sans Bengali', 'Hind Siliguri', sans-serif;
+  --font-bn: 'Noto Serif Bengali', 'Tiro Bangla', Georgia, serif;
 }
 
 *,
@@ -60,6 +60,9 @@ body {
 
 html[lang="bn"] body {
   font-family: var(--font-bn);
+  font-size: 16px;
+  line-height: 1.84;
+  letter-spacing: 0.004em;
 }
 
 h1, h2, h3, h4, .brand-name {
@@ -74,6 +77,23 @@ html[lang="bn"] h3,
 html[lang="bn"] h4,
 html[lang="bn"] .brand-name {
   font-family: var(--font-bn);
+  line-height: 1.34;
+  letter-spacing: 0;
+}
+
+html[lang="bn"] .hero-desc,
+html[lang="bn"] .exp-desc,
+html[lang="bn"] .horizon-desc,
+html[lang="bn"] .section-subtitle,
+html[lang="bn"] .faq-answer,
+html[lang="bn"] .policy-card ul {
+  font-size: 1.03rem;
+  line-height: 1.88;
+}
+
+html[lang="bn"] .nav-link {
+  font-size: 0.78rem;
+  padding: 6px 8px;
 }
 
 p {
