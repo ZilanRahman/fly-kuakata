@@ -300,13 +300,13 @@ textarea {
 }
 
 .btn-coral {
-  background: linear-gradient(135deg, var(--sunrise-amber) 0%, var(--sunset-coral) 100%);
+  background: linear-gradient(135deg, #e04e26 0%, #c03516 100%);
   color: var(--white);
-  box-shadow: 0 10px 22px rgba(255, 107, 74, 0.28);
+  box-shadow: 0 10px 22px rgba(192, 53, 22, 0.32);
 }
 
 .btn-coral:hover {
-  box-shadow: 0 14px 28px rgba(255, 107, 74, 0.36);
+  box-shadow: 0 14px 28px rgba(192, 53, 22, 0.42);
 }
 
 .btn-ocean {
@@ -316,14 +316,14 @@ textarea {
 }
 
 .btn-glass {
-  background: rgba(255, 255, 255, 0.16);
-  color: var(--white);
-  border: 1px solid rgba(255, 255, 255, 0.42);
+  background: rgba(4, 28, 39, 0.78);
+  color: #ffffff;
+  border: 1.5px solid rgba(255, 255, 255, 0.6);
   backdrop-filter: blur(8px);
 }
 
 .btn-glass:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: rgba(4, 28, 39, 0.92);
 }
 
 .btn-teal-outline {
@@ -463,20 +463,30 @@ main {
   inset: 0;
   background: linear-gradient(
     110deg,
-    rgba(4, 30, 42, 0.92) 0%,
-    rgba(5, 48, 64, 0.82) 52%,
-    rgba(8, 55, 68, 0.62) 100%
+    rgba(3, 24, 34, 0.86) 0%,
+    rgba(4, 36, 48, 0.72) 52%,
+    rgba(6, 48, 60, 0.56) 100%
   );
 }
 
 .hero-content {
   position: relative;
   z-index: 2;
-  padding: 72px 32px 88px 64px;
+  padding: 64px 32px 84px 48px;
   display: grid;
   grid-template-columns: 1.25fr 0.85fr;
-  gap: 36px;
+  gap: 32px;
   align-items: center;
+}
+
+.hero-content > div:first-child {
+  background: rgba(4, 27, 38, 0.88);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-lg);
+  padding: 34px 36px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.34);
 }
 
 .hero-pill {
@@ -548,13 +558,13 @@ main {
 
 /* Hero Floating Quick Card */
 .hero-card {
-  background: rgba(5, 38, 52, 0.78);
+  background: rgba(4, 27, 38, 0.90);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.25);
   border-radius: var(--radius-lg);
-  padding: 26px;
-  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.32);
+  padding: 28px;
+  box-shadow: 0 24px 48px rgba(0, 0, 0, 0.36);
 }
 
 .hero-card h3 {
@@ -729,13 +739,13 @@ main {
   position: absolute;
   bottom: 14px;
   right: 14px;
-  background: linear-gradient(135deg, var(--sunrise-amber), var(--sunset-coral));
+  background: linear-gradient(135deg, #d94826, #b83214);
   color: var(--white);
-  padding: 6px 13px;
+  padding: 6px 14px;
   border-radius: var(--radius-pill);
-  font-size: 0.82rem;
+  font-size: 0.84rem;
   font-weight: 800;
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.24);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.32);
 }
 
 .exp-body {
@@ -1418,7 +1428,10 @@ textarea:focus {
 
 @media (max-width: 860px) {
   .hero-content {
-    padding: 52px 20px 68px 28px;
+    padding: 36px 16px 56px 16px;
+  }
+  .hero-content > div:first-child {
+    padding: 24px 20px;
   }
   .hero-content,
   .horizon-band,
