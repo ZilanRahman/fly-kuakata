@@ -30,11 +30,22 @@
     return obj[STATE.lang] || obj.en || '';
   }
 
+  function toBnDigits(val) {
+    const bnNums = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+    return String(val).replace(/\d/g, (d) => bnNums[Number(d)]);
+  }
+
+  function formatNum(numStr) {
+    return STATE.lang === 'bn' ? toBnDigits(numStr) : String(numStr);
+  }
+
   function formatPrice(bdt, usd) {
+    const bdtStr = formatNum(bdt.toLocaleString('en-US'));
+    const usdStr = formatNum(usd);
     if (STATE.lang === 'bn') {
-      return `৳${bdt.toLocaleString('en-US')} ($${usd})`;
+      return `৳${bdtStr} ($${usdStr})`;
     }
-    return `৳${bdt.toLocaleString('en-US')} / $${usd}`;
+    return `৳${bdtStr} / $${usdStr}`;
   }
 
   function showToast(message) {
@@ -189,7 +200,7 @@
     const unlocked = Boolean(STATE.user);
     const priceDisplay = unlocked
       ? `${formatPrice(item.priceBdt, item.priceUsd)} ${loc(item.unit)}`
-      : `${t('fromLabel')} ৳${item.priceBdt.toLocaleString('en-US')}`;
+      : `${t('fromLabel')} ৳${formatNum(item.priceBdt.toLocaleString('en-US'))}`;
 
     const lockOrSpecs = unlocked
       ? `<div class="exp-unlocked-specs">
@@ -728,11 +739,11 @@
         const totalBdt = base * guests + addons;
         const totalUsd = (totalBdt / 118).toFixed(2);
 
-        document.getElementById('sumBase').textContent = `৳${base.toLocaleString('en-US')}`;
-        document.getElementById('sumGuests').textContent = `× ${guests}`;
-        document.getElementById('sumAddons').textContent = `৳${addons.toLocaleString('en-US')}`;
-        document.getElementById('sumTotalBdt').textContent = `৳${totalBdt.toLocaleString('en-US')}`;
-        document.getElementById('sumTotalUsd').textContent = `≈ $${totalUsd} USD`;
+        document.getElementById('sumBase').textContent = `৳${formatNum(base.toLocaleString('en-US'))}`;
+        document.getElementById('sumGuests').textContent = `× ${formatNum(guests)}`;
+        document.getElementById('sumAddons').textContent = `৳${formatNum(addons.toLocaleString('en-US'))}`;
+        document.getElementById('sumTotalBdt').textContent = `৳${formatNum(totalBdt.toLocaleString('en-US'))}`;
+        document.getElementById('sumTotalUsd').textContent = `≈ $${formatNum(totalUsd)} USD`;
       }
 
       [bkService, bkGuests, addonDrone, addonGuide, addonGear, addonHotel].forEach((ctrl) => {
