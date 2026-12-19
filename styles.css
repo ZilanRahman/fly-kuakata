@@ -1434,6 +1434,15 @@ textarea:focus {
 }
 
 @media (max-width: 560px) {
+  html, body {
+    overflow-x: clip;
+  }
+  .header-actions {
+    gap: 6px;
+  }
+  .brand-name {
+    font-size: 1.02rem;
+  }
   .strip-grid,
   .form-row-2,
   .footer-grid {
