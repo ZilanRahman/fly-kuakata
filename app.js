@@ -827,6 +827,7 @@
       history.replaceState(null, '', `#${target}`);
     }
     mobileDrawer.classList.remove('open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
     mobileMenuBtn.setAttribute('aria-expanded', 'false');
     renderCurrentRoute(preselectId);
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -850,6 +851,7 @@
 
   mobileMenuBtn.addEventListener('click', () => {
     const open = mobileDrawer.classList.toggle('open');
+    mobileDrawer.setAttribute('aria-hidden', String(!open));
     mobileMenuBtn.setAttribute('aria-expanded', String(open));
   });
 
@@ -864,6 +866,8 @@
   headerAuthBtn.addEventListener('click', handleAuthBtnClick);
   mobileAuthBtn.addEventListener('click', () => {
     mobileDrawer.classList.remove('open');
+    mobileDrawer.setAttribute('aria-hidden', 'true');
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
     handleAuthBtnClick();
   });
 
